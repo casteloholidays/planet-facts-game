@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="An interactive 3D solar system quiz game. Click on planets, learn facts, and test your knowledge!" />
+    <title>Planet Facts Game — Solar System Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- 3D Canvas (background layer, z-index: 0) -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- HUD: score + instructions (pointer-events: none, z-index: 10) -->
+    <div id="hud">
+      <div id="hud-left">
+        <h1 id="hud-title">Planet Facts</h1>
+        <p id="hud-subtitle">Click a planet to start a quiz!</p>
+      </div>
+      <div id="hud-right">
+        <div id="score-display">
+          <span id="score-label">Score</span>
+          <span id="score-value">0</span>
+        </div>
+        <div id="streak-display">
+          <span id="streak-icon">🔥</span>
+          <span id="streak-value">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Planet Labels container (populated by JS) -->
+    <div id="labels-container"></div>
+
+    <!-- Quiz Overlay (full-screen, blocks canvas, z-index: 50) -->
+    <div id="quiz-overlay" class="overlay hidden">
+      <div id="quiz-card" class="overlay-card">
+        <!-- Header -->
+        <div id="quiz-header">
+          <div id="quiz-planet-badge"></div>
+          <h2 id="quiz-planet-name"></h2>
+          <button id="quiz-close" aria-label="Close quiz">&times;</button>
+        </div>
+
+        <!-- Question state -->
+        <div id="quiz-question-section">
+          <p id="quiz-question-number"></p>
+          <p id="quiz-question-text"></p>
+          <div id="quiz-options"></div>
+        </div>
+
+        <!-- Feedback state (shown after answering) -->
+        <div id="quiz-feedback" class="hidden">
+          <div id="feedback-icon"></div>
+          <p id="feedback-text"></p>
+          <p id="feedback-fact"></p>
+          <button id="feedback-next" class="btn-primary">Next Question</button>
+        </div>
+
+        <!-- Results state (shown after all questions) -->
+        <div id="quiz-results" class="hidden">
+          <div id="results-icon">🏆</div>
+          <h3 id="results-title"></h3>
+          <p id="results-score"></p>
+          <div id="results-bar-container">
+            <div id="results-bar"></div>
+          </div>
+          <p id="results-message"></p>
+          <div id="results-actions">
+            <button id="results-retry" class="btn-primary">Try Again</button>
+            <button id="results-close" class="btn-secondary">Explore More</button>
+          </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div id="quiz-progress">
+          <div id="quiz-progress-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
